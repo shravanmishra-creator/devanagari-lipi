@@ -1,10 +1,11 @@
 # Devanagari Lipi · देवनागरी लिपि
 
-Developer beta candidate 0.1.0b1 · [हिन्दी](README.hi.md)
+Public beta 0.1.0b1 · [हिन्दी](README.hi.md)
 
 Segment Devanagari text, inspect Unicode characters, search technical vocabulary
-and analyze selected Sanskrit Sandhi rules. This local candidate awaits rights
-review before public distribution.
+and analyze selected Sanskrit Sandhi rules. Free for individual, noncommercial personal use under
+the [Devanagari Lipi Personal Use License](LICENSE). Commercial or organizational
+use, redistribution and shared hosting require separate permission from Shravan Mishra.
 
 ## Install from this directory
 

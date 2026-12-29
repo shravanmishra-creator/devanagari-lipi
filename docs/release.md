@@ -1,8 +1,7 @@
 # Release checklist
 
 - Confirm ownership and contributor permissions for code, examples and glossary.
-  Review the [personal-use license draft](personal-use-license-draft.md). Replace
-  the hold notice only after explicit approval and remove the draft-only paragraph.
+  Verify the approved [personal-use terms](../LICENSE) in all artifacts.
 - Review every tracked file, package contents, history, dependency licenses,
   secrets and advisories. Verify repository and registry name availability.
 - Enable private security reporting, check CI and test physical devices.
