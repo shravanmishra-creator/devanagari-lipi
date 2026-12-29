@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import { lipi } from "./lipi.mjs";
+const api = lipi(process.env.LIPI_URL || "http://127.0.0.1:8765", process.env.LIPI_TOKEN);
+assert.equal((await api.verify("देव")).was_nfc, true);
+assert.deepEqual((await api.tokenize("क्ष")).vocab, ["क्ष"]);
+assert.equal((await api.join("च", "एव")).result, "चैव");
+assert.equal((await api.split("हरी एतौ", 1)).splits[0].dvivacana, true);
+assert.deepEqual((await api.expand("इ", "क्")).phonemes, [..."इउऋऌ"]);
+assert.equal((await api.terms("C++"))[0].devanagari, "सी प्लस प्लस");
+assert.equal((await api.terms("पाइथन", "language"))[0].identifier, "Python");
+assert.equal((await api.terms("", "", 2, 1)).length, 2);
+console.log("All six HTTP operations passed");
