@@ -1,5 +1,5 @@
 include README.hi.md CHANGELOG.md SECURITY.md CONTRIBUTING.md ROADMAP.md
-recursive-include docs *.md
+recursive-include docs *.md *.json
 recursive-include api *.md
 recursive-include unicode *.md
 recursive-include examples *.py

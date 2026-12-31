@@ -11,7 +11,7 @@ Implements:
 
 from __future__ import annotations
 
-import unicodedata
+from .unicode_contract import nfc
 
 # 14 Māheśvara (Śiva) Sūtras: phonemes + trailing 'it' marker
 SHIVA_SUTRAS: tuple[tuple[str, ...], ...] = (
@@ -258,8 +258,8 @@ def apply_word_sandhi(left: str, right: str, dvivacana: bool = False) -> tuple[s
 
     Set dvivacana=True when `left` is a dual form: that cannot be told from spelling.
     """
-    left = unicodedata.normalize("NFC", left)
-    right = unicodedata.normalize("NFC", right)
+    left = nfc(left)
+    right = nfc(right)
     if not left or not right:
         return left + right, []
     first, rest, last = right[0], right[1:], left[-1]

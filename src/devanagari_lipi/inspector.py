@@ -1,6 +1,6 @@
 """Unicode Devanagari codepoint inspector and Vedic extensions."""
 
-import unicodedata
+from .unicode_contract import category, character_name
 from typing import Dict, List
 
 
@@ -17,7 +17,7 @@ def classify_codepoint(ch: str) -> str:
         return "JOIN_CONTROL"
     for first, last, block in EXTENSIONS:
         if first <= cp <= last:
-            return "UNASSIGNED" if unicodedata.category(ch) == "Cn" else block
+            return "UNASSIGNED" if category(ch) == "Cn" else block
     if not (0x0900 <= cp <= 0x097F):
         if ch.isspace():
             return "WHITESPACE"
@@ -53,8 +53,8 @@ def inspect_text(text: str) -> List[Dict[str, object]]:
                 "index": idx,
                 "char": ch,
                 "codepoint": f"U+{ord(ch):04X}",
-                "name": unicodedata.name(ch, "UNKNOWN"),
-                "category": unicodedata.category(ch),
+                "name": character_name(ch, "UNKNOWN"),
+                "category": category(ch),
                 "deva_type": classify_codepoint(ch),
             }
         )

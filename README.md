@@ -40,3 +40,5 @@ environment. For a basic local HTTP server without extras run
 
 See [HTTP and clients](api/README.md), [Unicode](unicode/README.md),
 [limits](docs/architecture.md), [security](SECURITY.md) and [release gates](docs/release.md).
+
+Development: [DLE-I qualification and remaining gates](docs/dle-i-qualification.md).

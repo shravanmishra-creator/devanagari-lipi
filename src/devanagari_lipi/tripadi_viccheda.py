@@ -11,7 +11,7 @@ Implements:
 """
 
 from __future__ import annotations
-import unicodedata
+from .unicode_contract import nfc
 from collections.abc import Iterator
 
 from devanagari_lipi.panini_engine import (
@@ -133,7 +133,7 @@ def _proposals(word: str) -> Iterator[tuple[str, str, bool]]:
 
 def rank_all_splits(word: str) -> list[dict[str, object]]:
     """Verify at word level so lexical exceptions override generic phonetics."""
-    word = unicodedata.normalize("NFC", word)
+    word = nfc(word)
     ranked: list[dict[str, object]] = []
     for left, right, dual in dict.fromkeys(_proposals(word)):
         if not left or not right or left == "ः":

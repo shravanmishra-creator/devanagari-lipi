@@ -1,0 +1,30 @@
+{
+  "schema": "dle.i.qualification.v1",
+  "baseline_commit": "e058c7973f253564580ed0c99527db2c5f1b6308",
+  "package_version_unchanged": "0.1.0b1",
+  "status": "LOCAL_CANDIDATE_QUALIFIED_LIMITED_SCOPE",
+  "environment": {"os": "Linux x86-64", "python": "3.12.16", "unicode": "15.0.0"},
+  "baseline": {"git_blobs_verified": 42, "tests_passed": 18},
+  "candidate": {
+    "source_tests_passed": 28,
+    "installed_wheel_tests_passed": 28,
+    "installed_wheel_optional_integrations_passed": 2,
+    "seeded_packing_subcases": 512,
+    "uint16_max_id": 65535,
+    "uint16_distinct_capacity": 65536,
+    "uint16_overflow_rejected": true,
+    "legacy_differential_cases": 537,
+    "legacy_differential_equal": true,
+    "legacy_differential_sha256": "a2d32e27b5263662f553e6ee7afad69143407a378f53b0aa7064dbfbe5d58974"
+  },
+  "admission": {
+    "prospective_unicode_target": "15.1.0",
+    "actual_version_matches_target": false,
+    "pinned_backend_qualified": false,
+    "full_unicode_conformance": "NOT_RUN",
+    "independent_linguistic_corpus": "NOT_RUN",
+    "candidate_hosted_ci": "PENDING",
+    "physical_android_apple_qualification": "PENDING",
+    "release_approved": false
+  }
+}
