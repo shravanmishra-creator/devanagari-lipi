@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-import unicodedata
+from .unicode_contract import category
 from typing import List
 
 VIRAMA, ZWNJ, ZWJ = "\u094d", "\u200c", "\u200d"
@@ -30,7 +30,7 @@ def tokenize_aksharas(text: str, keep_space: bool = False) -> List[str]:
             continue
         while i < n:
             nxt = text[i]
-            if unicodedata.category(nxt).startswith("M") or nxt in (ZWJ, ZWNJ):
+            if category(nxt).startswith("M") or nxt in (ZWJ, ZWNJ):
                 i += 1
                 if nxt == VIRAMA and _is_consonant(ch):
                     j = i + 1 if i < n and text[i] == ZWJ else i

@@ -1,6 +1,6 @@
 """Offline display labels. Always preserve identifiers in executable text."""
 import json
-import unicodedata
+from .unicode_contract import nfc
 from pathlib import Path
 from typing import TypedDict
 
@@ -22,7 +22,7 @@ def _unique(pairs):
 
 
 def _fold(text: str) -> str:
-    return unicodedata.normalize("NFC", text.strip().casefold())
+    return nfc(text.strip().casefold())
 
 
 def _load():
@@ -36,7 +36,7 @@ def _load():
                 raise ValueError(f"Invalid or duplicate identifier: {key}")
             identifiers.add(ident)
             forms = (ident, _fold(label))
-            row = (name, key, unicodedata.normalize("NFC", label), forms)
+            row = (name, key, nfc(label), forms)
             rows.append(row)
             for form in set(forms):
                 index.setdefault(form, []).append(row)
